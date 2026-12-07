@@ -1,0 +1,69 @@
+# =============================================================================
+# Stack de observabilidad de AndysMotors (EFT): Prometheus + node_exporter + Grafana
+# Se levanta en la MISMA EC2 que el entorno del caso, después de él.
+# =============================================================================
+
+services:
+
+  # Prometheus: recolecta las métricas de las 6 plataformas, HAProxy y la EC2
+  prometheus:
+    image: prom/prometheus:v2.53.2
+    container_name: prometheus
+    restart: unless-stopped
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=7d"   # rotación: guarda 7 días y borra lo más antiguo
+      - "--web.enable-lifecycle"              # permite recargar la config sin reiniciar
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    # node_exporter corre en la red del host: este nombre apunta a la propia EC2
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - demo_andys
+
+  # node_exporter: métricas de la EC2 (CPU, memoria, disco, red).
+  # Usa la red y los procesos del HOST para medir la máquina real, no el contenedor.
+  node-exporter:
+    image: prom/node-exporter:v1.8.2
+    container_name: node-exporter
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    command:
+      - "--path.rootfs=/host"
+    volumes:
+      - "/:/host:ro,rslave"
+
+  # Grafana: los 3 dashboards (Infraestructura, Negocio, Costos y Pérdidas)
+  grafana:
+    image: grafana/grafana-oss:10.4.7
+    container_name: grafana
+    restart: unless-stopped
+    environment:
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/var/lib/grafana/dashboards/02-negocio.json
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - demo_andys
+
+# Discos persistentes: los datos sobreviven si un contenedor se recrea
+volumes:
+  prometheus-data:
+  grafana-data:
+
+# Red que ya creó el entorno del caso: así Prometheus llega a cada plataforma
+# por el nombre de su contenedor (andys-agenda-api, andys-pagos-api, etc.)
+networks:
+  demo_andys:
+    external: true

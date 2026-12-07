@@ -1,0 +1,10 @@
+# Grafana carga automáticamente los dashboards JSON de esta carpeta
+apiVersion: 1
+
+providers:
+  - name: AndysMotors
+    folder: AndysMotors EFT
+    type: file
+    allowUiUpdates: true        # permite ajustar paneles desde la web
+    options:
+      path: /var/lib/grafana/dashboards

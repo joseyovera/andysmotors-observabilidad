@@ -1,0 +1,57 @@
+# =============================================================================
+# prometheus.yml - AndysMotors EFT
+# Define cada cuánto y a quién le pide métricas Prometheus.
+#
+# Decisión de red: Prometheus corre en un contenedor conectado a la red
+# "demo_andys" del entorno del caso. Desde ahí, cada plataforma se alcanza
+# por el NOMBRE de su contenedor (no por localhost, que sería el propio
+# contenedor de Prometheus). node_exporter corre en la red del host, así que
+# se alcanza con host.docker.internal.
+# =============================================================================
+
+global:
+  scrape_interval: 15s      # cada 15 s pide métricas a todos los targets
+  scrape_timeout: 10s       # si un target tarda más de 10 s, se marca como fallido
+  evaluation_interval: 15s  # cada 15 s evalúa reglas (si las hubiera)
+  external_labels:
+    empresa: andysmotors    # etiqueta común a todas las series de este Prometheus
+    entorno: laboratorio
+
+scrape_configs:
+
+  # 1. El propio Prometheus: confirma que el recolector está vivo
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # 2. La instancia EC2 vista por node_exporter: CPU, memoria, disco y red
+  - job_name: "node"
+    static_configs:
+      - targets: ["host.docker.internal:9100"]
+        labels:
+          instancia: "AndysMotors-EFT"   # nombre legible en los gráficos
+
+  # 3. Las 6 plataformas de AndysMotors: métricas técnicas (RED) y de negocio.
+  #    Cada plataforma ya agrega la etiqueta "servicio" a sus métricas;
+  #    aquí sumamos "capa" para separar lo que ve el cliente de lo interno.
+  - job_name: "andysmotors"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["andys-web-api:8081"]          # Sitio web público
+        labels:
+          capa: "frontal"
+      - targets:
+          - "andys-stock-api:8082"               # Consulta de stock
+          - "andys-agenda-api:8083"              # Agendamiento de visitas
+          - "andys-crm-api:8084"                 # CRM de oportunidades
+          - "andys-pagos-api:8085"               # Plataforma de pagos
+        labels:
+          capa: "negocio"
+      - targets: ["andys-gateway-externo:8086"]  # Proveedor externo de pagos
+        labels:
+          capa: "proveedor"
+
+  # 4. El balanceador HAProxy: trae su propio exporter en /metrics
+  - job_name: "haproxy"
+    static_configs:
+      - targets: ["andys-haproxy:8404"]

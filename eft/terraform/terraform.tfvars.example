@@ -1,0 +1,8 @@
+# Copia este archivo como terraform.tfvars y completa tus datos.
+# terraform.tfvars NO se sube a GitHub (está en .gitignore).
+
+# Tu IP pública con /32 al final. Búscala en https://checkip.amazonaws.com
+mi_ip = "200.0.0.1/32"
+
+# Correo que recibirá las alertas de soporte
+email_alertas = "tu_correo@ejemplo.cl"

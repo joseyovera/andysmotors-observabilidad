@@ -1,0 +1,12 @@
+# Grafana crea esta conexión a Prometheus automáticamente al arrancar
+apiVersion: 1
+
+datasources:
+  - name: Prometheus-AndysMotors
+    type: prometheus
+    uid: prometheus             # los dashboards apuntan a este identificador
+    access: proxy
+    url: http://prometheus:9090 # nombre del contenedor dentro de la red de Docker
+    isDefault: true
+    jsonData:
+      timeInterval: 15s         # igual al scrape_interval de Prometheus
