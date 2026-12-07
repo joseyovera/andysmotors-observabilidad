@@ -53,7 +53,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "(clamp_min(sum(increase(agendamientos_solicitados_total[$__range])) - sum(increase(agendamientos_confirmados_total[$__range])), 0) * 279720) + (clamp_min(sum(increase(oportunidades_creadas_total[$__range])) - sum(increase(oportunidades_vinculadas_total[$__range])), 0) * 186480) + (clamp_min(sum(increase(pagos_total{resultado=~\"rechazado|error\"}[$__range])) - 0.04 * sum(increase(pagos_total[$__range])), 0) * 0.22 * 1132200)",
+          "expr": "(clamp_min((sum(increase(agendamientos_solicitados_total[$__range])) or vector(0)) - (sum(increase(agendamientos_confirmados_total[$__range])) or vector(0)), 0) * 279720) + (clamp_min((sum(increase(oportunidades_creadas_total[$__range])) or vector(0)) - (sum(increase(oportunidades_vinculadas_total[$__range])) or vector(0)), 0) * 186480) + (clamp_min((sum(increase(pagos_total{resultado=~\"rechazado|error\"}[$__range])) or vector(0)) - 0.04 * (sum(increase(pagos_total[$__range])) or vector(0)), 0) * 0.22 * 1132200)",
           "legendFormat": "Pérdida total",
           "refId": "A",
           "range": false,
@@ -122,7 +122,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "((clamp_min(sum(increase(agendamientos_solicitados_total[5m])) - sum(increase(agendamientos_confirmados_total[5m])), 0) * 279720) + (clamp_min(sum(increase(oportunidades_creadas_total[5m])) - sum(increase(oportunidades_vinculadas_total[5m])), 0) * 186480) + (clamp_min(sum(increase(pagos_total{resultado=~\"rechazado|error\"}[5m])) - 0.04 * sum(increase(pagos_total[5m])), 0) * 0.22 * 1132200)) / 5",
+          "expr": "((clamp_min((sum(increase(agendamientos_solicitados_total[5m])) or vector(0)) - (sum(increase(agendamientos_confirmados_total[5m])) or vector(0)), 0) * 279720) + (clamp_min((sum(increase(oportunidades_creadas_total[5m])) or vector(0)) - (sum(increase(oportunidades_vinculadas_total[5m])) or vector(0)), 0) * 186480) + (clamp_min((sum(increase(pagos_total{resultado=~\"rechazado|error\"}[5m])) or vector(0)) - 0.04 * (sum(increase(pagos_total[5m])) or vector(0)), 0) * 0.22 * 1132200)) / 5",
           "legendFormat": "CLP por minuto",
           "refId": "A",
           "range": false,
@@ -252,7 +252,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "(clamp_min(sum(increase(agendamientos_solicitados_total[1m])) - sum(increase(agendamientos_confirmados_total[1m])), 0) * 279720)",
+          "expr": "(clamp_min((sum(increase(agendamientos_solicitados_total[1m])) or vector(0)) - (sum(increase(agendamientos_confirmados_total[1m])) or vector(0)), 0) * 279720)",
           "legendFormat": "Visitas no guardadas (Agenda)",
           "refId": "A",
           "range": true,
@@ -263,7 +263,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "(clamp_min(sum(increase(oportunidades_creadas_total[1m])) - sum(increase(oportunidades_vinculadas_total[1m])), 0) * 186480)",
+          "expr": "(clamp_min((sum(increase(oportunidades_creadas_total[1m])) or vector(0)) - (sum(increase(oportunidades_vinculadas_total[1m])) or vector(0)), 0) * 186480)",
           "legendFormat": "Oportunidades sin cliente (CRM)",
           "refId": "B",
           "range": true,
@@ -274,7 +274,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "(clamp_min(sum(increase(pagos_total{resultado=~\"rechazado|error\"}[1m])) - 0.04 * sum(increase(pagos_total[1m])), 0) * 0.22 * 1132200)",
+          "expr": "(clamp_min((sum(increase(pagos_total{resultado=~\"rechazado|error\"}[1m])) or vector(0)) - 0.04 * (sum(increase(pagos_total[1m])) or vector(0)), 0) * 0.22 * 1132200)",
           "legendFormat": "Reservas no pagadas (Pagos)",
           "refId": "C",
           "range": true,
@@ -395,7 +395,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "clamp_min(sum(increase(agendamientos_solicitados_total[$__range])) - sum(increase(agendamientos_confirmados_total[$__range])), 0) * 279720",
+          "expr": "clamp_min((sum(increase(agendamientos_solicitados_total[$__range])) or vector(0)) - (sum(increase(agendamientos_confirmados_total[$__range])) or vector(0)), 0) * 279720",
           "legendFormat": "Agenda",
           "refId": "A",
           "range": false,
@@ -406,7 +406,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "clamp_min(sum(increase(oportunidades_creadas_total[$__range])) - sum(increase(oportunidades_vinculadas_total[$__range])), 0) * 186480",
+          "expr": "clamp_min((sum(increase(oportunidades_creadas_total[$__range])) or vector(0)) - (sum(increase(oportunidades_vinculadas_total[$__range])) or vector(0)), 0) * 186480",
           "legendFormat": "CRM",
           "refId": "B",
           "range": false,
@@ -417,7 +417,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "clamp_min(sum(increase(pagos_total{resultado=~\"rechazado|error\"}[$__range])) - 0.04 * sum(increase(pagos_total[$__range])), 0) * 0.22 * 1132200",
+          "expr": "clamp_min((sum(increase(pagos_total{resultado=~\"rechazado|error\"}[$__range])) or vector(0)) - 0.04 * (sum(increase(pagos_total[$__range])) or vector(0)), 0) * 0.22 * 1132200",
           "legendFormat": "Pagos",
           "refId": "C",
           "range": false,
@@ -486,7 +486,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "((clamp_min(sum(increase(agendamientos_solicitados_total[$__range])) - sum(increase(agendamientos_confirmados_total[$__range])), 0) * 279720) + (clamp_min(sum(increase(oportunidades_creadas_total[$__range])) - sum(increase(oportunidades_vinculadas_total[$__range])), 0) * 186480) + (clamp_min(sum(increase(pagos_total{resultado=~\"rechazado|error\"}[$__range])) - 0.04 * sum(increase(pagos_total[$__range])), 0) * 0.22 * 1132200)) / 7878",
+          "expr": "((clamp_min((sum(increase(agendamientos_solicitados_total[$__range])) or vector(0)) - (sum(increase(agendamientos_confirmados_total[$__range])) or vector(0)), 0) * 279720) + (clamp_min((sum(increase(oportunidades_creadas_total[$__range])) or vector(0)) - (sum(increase(oportunidades_vinculadas_total[$__range])) or vector(0)), 0) * 186480) + (clamp_min((sum(increase(pagos_total{resultado=~\"rechazado|error\"}[$__range])) or vector(0)) - 0.04 * (sum(increase(pagos_total[$__range])) or vector(0)), 0) * 0.22 * 1132200)) / 7878",
           "legendFormat": "Días",
           "refId": "A",
           "range": false,

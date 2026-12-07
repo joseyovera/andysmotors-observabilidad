@@ -121,7 +121,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "100 * (1 - sum(rate(http_requests_total{job=\"andysmotors\",status_code=~\"5..\"}[5m])) / sum(rate(http_requests_total{job=\"andysmotors\"}[5m])))",
+          "expr": "100 * (1 - (sum(rate(http_requests_total{job=\"andysmotors\",status_code=~\"5..\"}[5m])) or vector(0)) / sum(rate(http_requests_total{job=\"andysmotors\"}[5m])))",
           "legendFormat": "Disponibilidad",
           "refId": "A",
           "range": false,
@@ -489,7 +489,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "100 * sum by (servicio) (rate(http_requests_total{job=\"andysmotors\",status_code=~\"5..\"}[1m])) / sum by (servicio) (rate(http_requests_total{job=\"andysmotors\"}[1m]))",
+          "expr": "100 * (sum by (servicio) (rate(http_requests_total{job=\"andysmotors\",status_code=~\"5..\"}[1m])) or 0 * sum by (servicio) (rate(http_requests_total{job=\"andysmotors\"}[1m]))) / sum by (servicio) (rate(http_requests_total{job=\"andysmotors\"}[1m]))",
           "legendFormat": "{{servicio}}",
           "refId": "A",
           "range": true,

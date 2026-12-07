@@ -195,7 +195,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "100 * sum(increase(pagos_total{resultado=\"rechazado\"}[5m])) / sum(increase(pagos_total[5m]))",
+          "expr": "100 * (sum(increase(pagos_total{resultado=\"rechazado\"}[5m])) or vector(0)) / sum(increase(pagos_total[5m]))",
           "legendFormat": "Rechazados",
           "refId": "A",
           "range": false,
