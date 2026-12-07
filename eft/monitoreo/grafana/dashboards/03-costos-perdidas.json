@@ -62,7 +62,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "prefix:CLP ",
+          "unit": "locale",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -131,7 +131,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "prefix:CLP ",
+          "unit": "locale",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -154,7 +154,7 @@
           },
           "decimals": 0,
           "min": 0,
-          "max": 5000000
+          "max": 30000000
         },
         "overrides": []
       },
@@ -200,7 +200,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "prefix:CLP ",
+          "unit": "locale",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -283,7 +283,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "prefix:CLP ",
+          "unit": "locale",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -426,7 +426,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "prefix:CLP ",
+          "unit": "locale",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -564,7 +564,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "prefix:CLP ",
+          "unit": "locale",
           "thresholds": {
             "mode": "absolute",
             "steps": [
