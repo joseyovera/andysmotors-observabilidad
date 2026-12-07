@@ -9,7 +9,9 @@
 
 Para el desarrollo de esta evaluación se utilizó **Claude**, de la empresa Anthropic, en el rol de tutor técnico de infraestructura. Se usó para explicar conceptos, proponer el orden de trabajo, preparar borradores de los archivos de configuración (Terraform, `prometheus.yml`, dashboards de Grafana y configuración del CloudWatch Agent) y revisar las evidencias a medida que se obtenían. La ejecución en AWS Learner Lab, el despliegue, la simulación del incidente, la captura de evidencias y la validación de cada resultado fueron realizadas por mí, paso a paso.
 
-Prompts principales utilizados: *"Revisa todo esto y dame una estructura de qué es lo que debemos hacer, cómo trabajar y recomendaciones"*, *"Necesito saber la estructura de cómo trabajaremos en esto, haz un listado"*, *"Hoy hacemos todo, empezamos con el entorno de trabajo"*, *"No entiendo, sé más específico con el paso a paso"* y *"Revisa si lo que tengo en pantalla corresponde a la evidencia"*.
+Prompt utilizado:
+
+> *"Estoy desarrollando la evaluación final transversal de la asignatura de monitoreo y observabilidad. Quiero que asumas el rol de tutor experto en la materia: no resuelvas el trabajo por mí, sino que guíame paso a paso como lo haría un docente, explicándome el porqué de cada decisión técnica y revisando mis resultados, porque mi objetivo es aprender a implementar y defender la solución."*
 
 ---
 
